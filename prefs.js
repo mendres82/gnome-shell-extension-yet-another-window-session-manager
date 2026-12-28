@@ -354,9 +354,9 @@ const BuilderScope = GObject.registerClass({
     GTypeName: "AnotherWindowSessionManagerBuilderScope",
     Implements: [Gtk.BuilderScope],
 }, class BuilderScope extends GObject.Object {
-    _init(preferences) {
+    constructor(preferences) {
+        super();
         this._preferences = preferences;
-        super._init();
     }
 
     // Fix: Gtk.BuilderError: Creating closures is not supported by Gjs_BuilderScope

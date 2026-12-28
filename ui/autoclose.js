@@ -30,7 +30,6 @@ else
     verticalBoxProps = {vertical: true};
 
 let __confirm = null;
-let __init = null;
 let _OpenAsync = null;
 
 const State = {
@@ -55,7 +54,8 @@ const ProcState = {
 
 export const Autoclose = GObject.registerClass(
     class Autoclose extends GObject.Object {
-        _init() {
+        constructor() {
+            super();
 
             this._log = new Log.Log();
             this._settings = SettingsUtils.getSettings();
@@ -80,7 +80,6 @@ export const Autoclose = GObject.registerClass(
                 return;
             }
             __confirm = EndSessionDialog.EndSessionDialog.prototype._confirm;
-            __init = EndSessionDialog.EndSessionDialog.prototype._init;
             _OpenAsync = EndSessionDialog.EndSessionDialog.prototype.OpenAsync;
 
             this._log.debug('Overriding some functions in EndSessionDialog');
@@ -213,11 +212,6 @@ export const Autoclose = GObject.registerClass(
                 __confirm = null;
             }
 
-            if (__init) {
-                EndSessionDialog.EndSessionDialog.prototype._init = __init;
-                __init = null;
-            }
-
             if (_OpenAsync) {
                 EndSessionDialog.EndSessionDialog.prototype.OpenAsync = _OpenAsync;
                 _OpenAsync = null;
@@ -256,9 +250,8 @@ const RunningApplicationListWindow = GObject.registerClass({
 },
     class RunningApplicationListWindow extends St.BoxLayout {
 
-        _init(confirmButtOnLabel, onOpen, onComplete, onRetry) {
-            this._visibleToUser = false;
-            super._init({
+        constructor(confirmButtOnLabel, onOpen, onComplete, onRetry) {
+            super({
                 style_class: 'modal-dialog',
                 can_focus: true,
                 visible: false,
@@ -268,6 +261,7 @@ const RunningApplicationListWindow = GObject.registerClass({
                 ...verticalBoxProps,
                 accessible_role: Atk.Role.DIALOG,
             });
+            this._visibleToUser = false;
 
             this._confirmButtOnLabel = confirmButtOnLabel;
             this._onOpen = onOpen;

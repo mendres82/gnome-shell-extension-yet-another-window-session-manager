@@ -10,8 +10,8 @@ import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions
 const ShortcutRow = GObject.registerClass({
 }, class ShortcutRow extends Gtk.ListBoxRow {
 
-    _init({title, description, settingsKey, settings}) {
-        super._init({
+    constructor({title, description, settingsKey, settings}) {
+        super({
             activatable: false,
             focusable: false,
             selectable: false,

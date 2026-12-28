@@ -152,8 +152,8 @@ const MyInspector = GObject.registerClass({
     'WindowPickCancelled': {}
   }
 }, class MyInspector extends LookingGlass.Inspector {
-  _init(lookingGlass) {
-    super._init(lookingGlass);
+  constructor(lookingGlass) {
+    super(lookingGlass);
     this._windowPicked = false;
     this.connectObject('target', () => {
       this._windowPicked = true;

@@ -10,8 +10,8 @@ import * as IconFinder from '../utils/iconFinder.js';
 export const Button = GObject.registerClass(
 class Button extends GObject.Object {
 
-    _init(properties) {
-        super._init();
+    constructor(properties) {
+        super();
 
         this.button_style_class = null;
         this.icon_symbolic = null;

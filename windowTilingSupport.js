@@ -220,8 +220,8 @@ const WindowTilingSupportSignals = GObject.registerClass({
     }
 }, class WindowTilingSupportSignals extends GObject.Object{
 
-    _init() {
-        super._init();
+    constructor() {
+        super();
     }
 
 

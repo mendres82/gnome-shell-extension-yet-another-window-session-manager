@@ -26,8 +26,8 @@ import * as Log from './utils/log.js';
 export const AwsIndicator = GObject.registerClass(
 class AwsIndicator extends PanelMenu.Button {
 
-    _init() {
-        super._init(0.0, _('Yet Another Window Session Manager'));
+    constructor() {
+        super(0.0, _('Yet Another Window Session Manager'));
 
         this._windowTracker = Shell.WindowTracker.get_default();
 

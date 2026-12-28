@@ -17,8 +17,8 @@ import * as Constants from '../constants.js';
 export const SearchSessionItem = GObject.registerClass(
     class SearchSessionItem extends PopupMenu.PopupBaseMenuItem {
 
-        _init() {
-            super._init({
+        constructor() {
+            super({
                 activate: false,
                 reactive: true,
                 hover: false,

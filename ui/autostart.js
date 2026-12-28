@@ -28,8 +28,8 @@ let _requiredToRestorePrevious = false;
 export const AutostartServiceProvider = GObject.registerClass(
     class AutostartServiceProvider extends GObject.Object {
 
-        _init() {
-            super._init();
+        constructor() {
+            super();
 
             this._log = new Log.Log();
 
@@ -129,8 +129,8 @@ export const AutostartServiceProvider = GObject.registerClass(
 const AutostartService = GObject.registerClass(
     class AutostartService extends GObject.Object {
 
-        _init() {
-            super._init();
+        constructor() {
+            super();
 
             this._log = new Log.Log();
             this._autostartDialog = null;
@@ -289,8 +289,8 @@ const AutostartService = GObject.registerClass(
 const AutostartDialog = GObject.registerClass(
     class AutostartDialog extends ModalDialog.ModalDialog {
 
-        _init(service) {
-            super._init({
+        constructor(service) {
+            super({
                 styleClass: 'restore-session-dialog',
                 destroyOnClose: true
             });

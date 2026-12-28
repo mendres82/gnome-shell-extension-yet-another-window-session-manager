@@ -19,9 +19,8 @@ export const WindowPickableEntry = GObject.registerClass({
     }
 }, class WindowPickableEntry extends Gtk.Box {
 
-    _init(entryParams, boxParams) {
-        
-        super._init(PrefsWidgets.boxProperties);
+    constructor(entryParams, boxParams) {
+        super(PrefsWidgets.boxProperties);
         Object.assign(this, boxParams);
 
         this._dbusConnection = null;

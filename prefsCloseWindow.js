@@ -26,9 +26,8 @@ const RULES_LIST_WIDTH = 1000;
  */
 export const UICloseWindows = GObject.registerClass(
     class UICloseWindows extends GObject.Object {
-        _init(builder) {
-            super._init({
-            });
+        constructor(builder) {
+            super();
 
             this._log = new Log.Log();
 
@@ -343,8 +342,8 @@ const Row = GObject.registerClass({
     }
 }, class Row extends Gtk.ListBoxRow {
     
-    _init(detail, params) {
-        super._init({
+    constructor(detail, params) {
+        super({
             activatable: false,
             focusable: false,
             selectable: false,
@@ -414,9 +413,21 @@ const RuleRow = GObject.registerClass({
         
     },
 }, class RuleRow extends Row {
-    _init(ruleDetail) {
+    constructor(ruleDetail) {
+        const scroll = new Gtk.ScrolledWindow({
+            hscrollbar_policy: Gtk.PolicyType.AUTOMATIC,
+            vscrollbar_policy: Gtk.PolicyType.NEVER,
+            hexpand: true,
+            vexpand: false,
+        });
+
+        super(ruleDetail, {
+            child: scroll,
+        });
+
         this._log = new Log.Log();
         this._settings = SettingsUtils.getSettings();
+        this._ruleDetail = ruleDetail;
 
         const ruleRowBox = this._newBox({
             hexpand: false,
@@ -431,18 +442,6 @@ const RuleRow = GObject.registerClass({
         const boxRight = this._newBox({
             halign: Gtk.Align.END
         });
-
-        const scroll = new Gtk.ScrolledWindow({
-            hscrollbar_policy: Gtk.PolicyType.AUTOMATIC,
-            vscrollbar_policy: Gtk.PolicyType.NEVER,
-            hexpand: true,
-            vexpand: false,
-        });
-
-        super._init(ruleDetail, {
-            child: scroll,
-        });
-        this._ruleDetail = ruleDetail;
 
         this._rendererAccelBox = null;
 
@@ -791,8 +790,8 @@ const RuleRowByApp = GObject.registerClass({
         
     },
 }, class RuleRowByApp extends RuleRow {
-    _init(ruleDetail) {
-        super._init(ruleDetail);
+    constructor(ruleDetail) {
+        super(ruleDetail);
 
         const appInfo = GioUnix.DesktopAppInfo.new_from_filename(ruleDetail.appDesktopFilePath)
         this._appInfo = appInfo;
@@ -876,16 +875,15 @@ const RuleRowByApp = GObject.registerClass({
 const WhitelistRow = GObject.registerClass({
 }, class WhitelistRow extends Row {
 
-    _init(ruleDetail) {
-        this._settings = SettingsUtils.getSettings();
-
+    constructor(ruleDetail) {
         const rowBox = PrefsWidgets._newBox({
             hexpand: false,
             halign: Gtk.Align.START,
             spacing: 12,
         });
 
-        super._init(ruleDetail, {child: rowBox});
+        super(ruleDetail, {child: rowBox});
+        this._settings = SettingsUtils.getSettings();
         this._ruleDetail = ruleDetail;
 
         const pickableEntry = new PrefsWindowPickableEntry.WindowPickableEntry({
@@ -968,8 +966,8 @@ const RuleRowByKeyword = GObject.registerClass({
         
     },
 }, class RuleRowByKeyword extends RuleRow {
-    _init(ruleDetail) {
-        super._init(ruleDetail);
+    constructor(ruleDetail) {
+        super(ruleDetail);
 
         const compareWithDropDown = this._newCompareWithDropDown();
         const methodDropDown = this._newMethodDropDown();
@@ -1079,8 +1077,8 @@ const YawsmNewRuleRow = GObject.registerClass({
     }
 },
 class YawsmNewRuleRow extends Gtk.ListBoxRow {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             action_name: 'rules.add',
             activatable: false,
             focusable: false,
@@ -1109,8 +1107,8 @@ class YawsmNewRuleRow extends Gtk.ListBoxRow {
 
 const YawsmNewRuleByAppDialog = GObject.registerClass(
     class YawsmNewRuleByAppDialog extends Gtk.AppChooserDialog {
-        _init(parent) {
-            super._init({
+        constructor(parent) {
+            super({
                 transient_for: parent,
                 modal: true,
             });

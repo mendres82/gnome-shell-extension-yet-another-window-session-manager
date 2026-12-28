@@ -85,8 +85,8 @@ export const LabelSwitch = GObject.registerClass({
     }
 }, class LabelSwitch extends Gtk.Box {
 
-    _init(text, tooltipText, active) {
-        super._init(boxProperties);
+    constructor(text, tooltipText, active) {
+        super(boxProperties);
         this.tooltip_text = tooltipText;
 
         const [button, switcherBox, switcher] = this._initSwitch(text, tooltipText);
@@ -143,8 +143,8 @@ export const BoxRemoveButton = GObject.registerClass({
     Signals: {'clicked': {}}
 }, class BoxRemoveButton extends Gtk.Box {
 
-    _init() {
-        super._init(boxProperties);
+    constructor() {
+        super(boxProperties);
         Object.assign(this, {
             hexpand: true,
             halign: Gtk.Align.START

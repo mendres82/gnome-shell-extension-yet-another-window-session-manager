@@ -11,9 +11,9 @@ import * as SessionItemButtons from '../ui/sessionItemButtons.js';
 export const SessionItem = GObject.registerClass(
 class SessionItem extends PopupMenu.PopupMenuItem {
     
-    _init(fileInfo, file, indicator) {
+    constructor(fileInfo, file, indicator) {
         // Initialize this component, so we can use this.label etc
-        super._init("");
+        super("");
 
         this._indicator = indicator;
 

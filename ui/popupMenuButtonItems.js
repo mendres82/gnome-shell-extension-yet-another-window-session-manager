@@ -21,8 +21,8 @@ import {Button} from './button.js';
 export const PopupMenuButtonItems = GObject.registerClass(
 class PopupMenuButtonItems extends GObject.Object {
 
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this.buttonItems = [];
         this.addButtonItems();
     }
@@ -46,8 +46,8 @@ class PopupMenuButtonItems extends GObject.Object {
 const PopupMenuButtonItem = GObject.registerClass(
 class PopupMenuButtonItem extends PopupMenu.PopupMenuItem {
 
-    _init() {
-        super._init('');
+    constructor() {
+        super('');
 
         this.yesButton = null;
         this.noButton = null;
@@ -108,8 +108,8 @@ class PopupMenuButtonItem extends PopupMenu.PopupMenuItem {
 const PopupMenuButtonItemClose = GObject.registerClass(
 class PopupMenuButtonItemClose extends PopupMenuButtonItem {
 
-    _init(iconSymbolic) {
-        super._init();
+    constructor(iconSymbolic) {
+        super();
         this.add_style_class_name('popup-close-menu-item');
         this.confirmLabel;
         
@@ -247,8 +247,8 @@ class PopupMenuButtonItemClose extends PopupMenuButtonItem {
 const PopupMenuButtonItemSave = GObject.registerClass(
 class PopupMenuButtonItemSave extends PopupMenuButtonItem {
 
-    _init(iconSymbolic) {
-        super._init();
+    constructor(iconSymbolic) {
+        super();
         this.saveCurrentSessionEntry = null;
         this._createButton(iconSymbolic);
         this.addIconDescription(_('Save open windows'));

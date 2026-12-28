@@ -28,8 +28,8 @@ import {sessionEndState} from '../openWindowsTracker.js';
 export const SessionItemButtons = GObject.registerClass(
 class SessionItemButtons extends GObject.Object {
 
-    _init(sessionItem) {
-        super._init();
+    constructor(sessionItem) {
+        super();
 
         this._log = new Log.Log();
 
